@@ -1507,6 +1507,7 @@ localStorage.setItem(
   libraryKey,
   JSON.stringify(foodLibrary)
 );
+    renderMyFoodLibrary();
     dayData().foods.push({
       name,
       calories,
@@ -1599,6 +1600,36 @@ selectFoodButton.addEventListener("click", function () {
   });
 });
 
+// MY FOOD LIBRARY – VISA SPARADE LIVSMEDEL
+function renderMyFoodLibrary() {
+  const list = cal("foodLibraryList");
+  let foods = [];
+
+  try {
+    foods = JSON.parse(
+      localStorage.getItem("omega-food-library-v1") || "[]"
+    );
+  } catch (error) {
+    foods = [];
+  }
+
+  list.innerHTML = "";
+
+  if (!Array.isArray(foods) || foods.length === 0) {
+    list.textContent = "Inga produkter sparade ännu.";
+    return;
+  }
+
+  foods.forEach(function(food) {
+    const item = document.createElement("div");
+    item.className = "exercise";
+    item.style.marginTop = "8px";
+    item.textContent = food.name + " – " + food.calories + " kcal";
+    list.appendChild(item);
+  });
+}
+
+renderMyFoodLibrary();
   
   // OMEGA FOOD SCANNER
 (function(){
