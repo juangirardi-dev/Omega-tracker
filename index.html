@@ -1544,61 +1544,34 @@ localStorage.setItem(
     cal("weightMessage").textContent =
       "Kroppsvikten har sparats.";
   });
-// OMEGA FOOD LIBRARY – VISA SPARADE LIVSMEDEL
-const libraryButton = cal("openFoodLibrary");
-const libraryList = cal("foodLibraryList");
-const libraryStorageKey = "omega-food-library-v1";
 
-libraryButton.addEventListener("click", function () {
-  libraryList.hidden = !libraryList.hidden;
+// VÄLJ FRÅN BIBLIOTEK – SEPARAT URVAL
+const selectFoodButton = cal("openFoodLibrary");
+const selectFoodList = cal("foodLibraryListPlaceholder");
+const selectFoodStorageKey = "omega-food-library-v1";
 
-  if (libraryList.hidden) return;
-
+selectFoodButton.addEventListener("click", function () {
   let savedFoods = [];
 
   try {
     savedFoods = JSON.parse(
-      localStorage.getItem(libraryStorageKey) || "[]"
+      localStorage.getItem(selectFoodStorageKey) || "[]"
     );
   } catch (error) {
     savedFoods = [];
   }
-// FÖR ÖVER GAMLA LIVSMEDEL TILL MY FOOD LIBRARY
-Object.values(calorieData).forEach(function(day) {
-  if (!day || !Array.isArray(day.foods)) return;
 
-  day.foods.forEach(function(food) {
-    const name = (food.name || "").trim();
-    if (!name) return;
+  selectFoodList.innerHTML = "";
+  selectFoodList.hidden = !selectFoodList.hidden;
 
-    const exists = savedFoods.some(function(item) {
-      return item.name.toLowerCase() === name.toLowerCase();
-    });
-
-    if (!exists) {
-      savedFoods.push({
-        name: name,
-        calories: Number(food.calories) || 0,
-        protein: Number(food.protein) || 0,
-        carbs: Number(food.carbs) || 0,
-        fat: Number(food.fat) || 0
-      });
-    }
-  });
-});
-
-localStorage.setItem(
-  libraryStorageKey,
-  JSON.stringify(savedFoods)
-);
-  libraryList.innerHTML = "";
+  if (selectFoodList.hidden) return;
 
   if (savedFoods.length === 0) {
-    libraryList.textContent = "Biblioteket är tomt ännu.";
+    selectFoodList.textContent = "Biblioteket är tomt ännu.";
     return;
   }
 
-  savedFoods.forEach(function (food, index) {
+  savedFoods.forEach(function (food) {
     const item = document.createElement("button");
     item.type = "button";
     item.className = "exercise";
@@ -1610,25 +1583,24 @@ localStorage.setItem(
       food.name + " – " + food.calories + " kcal";
 
     item.addEventListener("click", function () {
-      dayData().foods.push({
-        name: food.name,
-        calories: Number(food.calories) || 0,
-        protein: Number(food.protein) || 0,
-        carbs: Number(food.carbs) || 0,
-        fat: Number(food.fat) || 0
-      });
+      cal("foodName").value = food.name;
+      cal("foodCalories").value = food.calories;
+      cal("foodProtein").value = food.protein || 0;
+      cal("foodCarbs").value = food.carbs || 0;
+      cal("foodFat").value = food.fat || 0;
 
-      saveCalories();
-      renderCalories();
+      selectFoodList.hidden = true;
 
-      libraryList.hidden = true;
+      cal("foodMessage").textContent =
+        "Livsmedlet är valt. Tryck på LÄGG TILL MAT.";
     });
 
-    libraryList.appendChild(item);
+    selectFoodList.appendChild(item);
   });
 });
 
-// OMEGA FOOD SCANNER
+  
+  // OMEGA FOOD SCANNER
 (function(){
   const $s = id => document.getElementById(id);
 
