@@ -75,7 +75,15 @@ h1 span{color:var(--accent)}
 
 .days button{min-height:62px;text-align:left}
 .days button span{display:block;color:var(--muted);font-size:11px;margin-top:5px;font-weight:500}
-
+/* Hela träningspasset blir grått när samtliga set är klara */
+.days button.workout-complete{
+  background:#555D57!important;
+  color:#FFFFFF!important;
+  border-color:#737D75!important;
+}
+.days button.workout-complete span{
+  color:#E0E5E1!important;
+}
 button.active,.lime{
   background:#B7F34A!important;
   color:#101710!important;
