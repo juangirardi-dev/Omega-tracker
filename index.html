@@ -820,15 +820,16 @@ function renderHome(){
   VECKA ${w}<span>${w<=4?"FAS 1":w<=8?"FAS 2":"FAS 3"}</span></button>`;
  }).join("");
 
- $("days").innerHTML=phasePlans[phase].map((p,d)=>{
+  $("days").innerHTML=phasePlans[phase].map((p,d)=>{
   let done=0,all=0;
   p.items.forEach((x,i)=>{
    const a=doneArray(d,i,x[1]);
    done+=a.filter(Boolean).length;
    all+=x[1];
   });
-  return `<button data-day="${d}">${p.title}
-  <span>${done}/${all} SET KLARA · ÖPPNA PASS →</span></button>`;
+  const complete=all>0&&done===all;
+  return `<button data-day="${d}" class="${complete?"workout-complete":""}">${p.title}
+  <span>${done}/${all} SET KLARA · ${complete?"PASS KLART ✓":"ÖPPNA PASS →"}</span></button>`;
  }).join("");
 
  let done=0,all=0;
